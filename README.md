@@ -13,6 +13,8 @@ Source Code ──▶ Lexer ──▶ Tokens ──▶ Recursive Descent Parser 
 Runtime Output ◀── Interpreter ◀── Environment ◀── Static Resolver
 
 ```
+###Demo
+https://github.com/OmSachdev14/MR.-SACHDEV---interpreter/blob/main/Screencast%20from%202026-12-08%2023-42-46.webm
 
 ### Core Components
 
