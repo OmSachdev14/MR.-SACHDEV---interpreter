@@ -436,14 +436,27 @@ class Parser:
         return Call(callee, paren, tuple(arguments))
     
     def _table_literal(self) -> Expr:
-        """Parse table construction expression: {} or { key = value, ... }"""
+        """Parse table construction expression: {} or { 10, 20, 30 }"""
         keys: list[Expr] = []
         values: list[Expr] = []
-        # If the table isn't empty, you can extend key-value parsing here later
+        next_index = 1
+
+        if not self._check(SimpleTokenType.RIGHT_BRACE):
+            while True:
+                if self._check(SimpleTokenType.RIGHT_BRACE):
+                    break
+
+                expr = self._assignment()
+                keys.append(Literal(value=next_index))
+                values.append(expr)
+                next_index += 1
+
+                if not self._match(SimpleTokenType.COMMA):
+                    break
+
         self._consume(SimpleTokenType.RIGHT_BRACE, "Expected '}' after table literal.")
-        return Table(keys=keys, values=values) # Or your Table AST node
-
-
+        return Table(keys=keys, values=values)
+    
     def _primary(self) -> Expr | None:
         """
         Parse a primary expression.

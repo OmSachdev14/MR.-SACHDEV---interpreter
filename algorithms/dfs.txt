@@ -1,0 +1,54 @@
+function dfs_helper(adj, adj_len, node, visited, order, state) {
+    visited[node] = 1;
+    order[state["idx"]] = node;
+    state["idx"] = state["idx"] + 1;
+
+    local neighbors = adj[node];
+    local count = adj_len[node];
+    local i = 1;
+    while (i <= count) {
+        local next_node = neighbors[i];
+        if (visited[next_node] == nil) {
+            dfs_helper(adj, adj_len, next_node, visited, order, state);
+        }
+        i = i + 1;
+    }
+}
+
+function dfs(adj, adj_len, start_node, order) {
+    local visited = {};
+    local state = {};
+    state["idx"] = 1;
+    dfs_helper(adj, adj_len, start_node, visited, order, state);
+    return state["idx"] - 1;
+}
+
+local adj = {
+    {2, 3},
+    {1, 4, 5},
+    {1, 6},
+    {2},
+    {2, 6},
+    {3, 5}
+};
+local adj_len = {2, 3, 2, 1, 2, 2};
+
+local order = {};
+local visited_count = dfs(adj, adj_len, 1, order);
+
+return order;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

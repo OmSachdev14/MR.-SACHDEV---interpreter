@@ -1,0 +1,33 @@
+function partition(arr, low, high) {
+    local pivot = arr[high];
+    local i = low - 1;
+    local j = low;
+
+    while (j <= high - 1) {
+        if (arr[j] <= pivot) {
+            i = i + 1;
+            local temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+        }
+        j = j + 1;
+    }
+
+    local temp = arr[i + 1];
+    arr[i + 1] = arr[high];
+    arr[high] = temp;
+    return i + 1;
+}
+
+function quick_sort(arr, low, high) {
+    if (low < high) {
+        local pi = partition(arr, low, high);
+        quick_sort(arr, low, pi - 1);
+        quick_sort(arr, pi + 1, high);
+    }
+}
+
+local arr = {64, 34, 25, 12, 22, 11, 90};
+quick_sort(arr, 1, 7);
+
+return arr;

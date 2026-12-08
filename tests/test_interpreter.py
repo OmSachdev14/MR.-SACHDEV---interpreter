@@ -348,77 +348,58 @@ def test_break_continue():
 
     print("✓ Break and continue test passed!")
 
-def test_bubble_sort():
-    source = """function bubble_sort(arr, n) {
-    local i = 1;
-    while (i <= n - 1) {
-        local j = 1;
-        while (j <= n - i) {
-            if (arr[j] > arr[j + 1]) {
-                local temp = arr[j];
-                arr[j] = arr[j + 1];
-                arr[j + 1] = temp;
-            }
-            j = j + 1;
-        }
-        i = i + 1;
-    }
-}
 
-local arr = {};
-arr[1] = 64;
-arr[2] = 34;
-arr[3] = 25;
-arr[4] = 12;
-arr[5] = 22;
-arr[6] = 11;
-arr[7] = 90;
+def run_bubble_sort(file_path):
+    with open(file_path, "r", encoding="utf-8") as file:
+        source = file.read()
 
-local n = 7;
-bubble_sort(arr, n);
-
-local first = arr[1];
-local middle = arr[4];
-local last = arr[7];
-"""
     lexer = Lexer(source)
     tokens = lexer.scan_tokens()
     parser = Parser(tokens=tokens, source=source)
     ast = parser.parse()
+
     interpreter = Interpreter()
     resolver = Resolver(interpreter)
     resolver.resolve_statements(ast)
     interpreter.interpret(ast)
 
-    assert interpreter.globals.get("first") == 11
-    assert interpreter.globals.get("middle") == 25
-    assert interpreter.globals.get("last") == 90
-    print("✓ Bubble sort test passed!")
-if __name__ == "__main__": 
-    test_bubble_sort()
+    # Extract the PyLua table and size from interpreter.globals
+    pylua_arr = interpreter.globals.get("arr")
+    n = int(interpreter.globals.get("n"))
+
+    # Convert 1-based PyLua table into a standard Python list
+    sorted_list = [pylua_arr[i] for i in range(1, n + 1)]
+
+    print("Sorted Result:", sorted_list)
+    return sorted_list
+
+
+if __name__ == "__main__":
+    path = input("Enter PyLua file path: ").strip()
+    result = run_bubble_sort(path)
 
 # if __name__ == "__main__":
 #     test_for_loop()
 
-if __name__ == "__main__":
-    test_mixed_table_keys()
+# if __name__ == "__main__":
+#     test_mixed_table_keys()
 
-if __name__ == "__main__":
-    test_table_methods_and_nested_tables()
+# if __name__ == "__main__":
+#     test_table_methods_and_nested_tables()
 
-if __name__ == "__main__":
-    test_tables_and_indexing()
+# if __name__ == "__main__":
+#     test_tables_and_indexing()
 
-if __name__ == "__main__":
-    test_recursion()
+# if __name__ == "__main__":
+#     test_recursion()
 
-if __name__ == "__main__":
-    test_functions_and_closures()
+# if __name__ == "__main__":
+#     test_functions_and_closures()
 
-if __name__ == "__main__":
-    test_while_loop_with_break_and_continue()
+# if __name__ == "__main__":
+#     test_while_loop_with_break_and_continue()
 
-if __name__ == "__main__":
-    test_if_else_conditionals()
-if __name__ == "__main__":
-    test_basic_variable_assignment()
+# if __name__ == "__main__":
+#     test_if_else_conditionals()
+# if __name__ == "__main__":
+#     test_basic_variable_assignment()

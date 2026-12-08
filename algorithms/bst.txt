@@ -1,0 +1,46 @@
+function create_node(val) {
+    local node = {};
+    node["val"] = val;
+    node["left"] = nil;
+    node["right"] = nil;
+    return node;
+}
+
+function insert(root, val) {
+    if (root == nil) {
+        return create_node(val);
+    }
+    if (val < root["val"]) {
+        root["left"] = insert(root["left"], val);
+    } elseif (val > root["val"]) {
+        root["right"] = insert(root["right"], val);
+    }
+    return root;
+}
+
+function inorder_collect(root, res, state) {
+    if (root ~= nil) {
+        inorder_collect(root["left"], res, state);
+        res[state["idx"]] = root["val"];
+        state["idx"] = state["idx"] + 1;
+        inorder_collect(root["right"], res, state);
+    }
+}
+
+local root = nil;
+root = insert(root, 50);
+root = insert(root, 30);
+root = insert(root, 70);
+root = insert(root, 20);
+root = insert(root, 40);
+root = insert(root, 60);
+root = insert(root, 80);
+
+local res = {};
+local state = {};
+state["idx"] = 1;
+inorder_collect(root, res, state);
+
+local n = state["idx"] - 1;
+
+return res;

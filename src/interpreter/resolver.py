@@ -104,8 +104,6 @@ class Resolver:
                     self.current_loop = enclosing_loop
 
             case Return(value=ret_val):
-                if self.current_function == FunctionType.NONE:
-                    raise PySachdevRuntimeError("Cannot return from top-level code.")
                 if ret_val is not None:
                     self.resolve_expr(ret_val)
 

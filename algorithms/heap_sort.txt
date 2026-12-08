@@ -1,0 +1,50 @@
+function heapify(arr, n, i) {
+    local largest = i;
+    local left = 2 * i;
+    local right = 2 * i + 1;
+
+    if (left <= n) {
+        if (arr[left] > arr[largest]) {
+            largest = left;
+        }
+    }
+
+    if (right <= n) {
+        if (arr[right] > arr[largest]) {
+            largest = right;
+        }
+    }
+
+    if (largest ~= i) {
+        local temp = arr[i];
+        arr[i] = arr[largest];
+        arr[largest] = temp;
+
+        heapify(arr, n, largest);
+    }
+}
+
+function heap_sort(arr, n) {
+    local i = (n - (n % 2)) / 2;
+    while (i >= 1) {
+        heapify(arr, n, i);
+        i = i - 1;
+    }
+
+    local end_idx = n;
+    while (end_idx > 1) {
+        local temp = arr[1];
+        arr[1] = arr[end_idx];
+        arr[end_idx] = temp;
+
+        heapify(arr, end_idx - 1, 1);
+        end_idx = end_idx - 1;
+    }
+}
+
+local arr = {64, 34, 25, 12, 22, 11, 90};
+local n = 7;
+
+heap_sort(arr, n);
+
+return arr;

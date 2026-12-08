@@ -1,0 +1,22 @@
+function binary_search(arr, n, target) {
+    local low = 1;
+    local high = n;
+    while (low <= high) {
+        local sum = low + high;
+        local mid = (sum - (sum % 2)) / 2;
+        if (arr[mid] == target) {
+            return mid;
+        } elseif (arr[mid] < target) {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+    return -1;
+}
+
+local arr = {10,20,30,40,50,60,70};
+
+local n = 7;
+local target = 40;
+local found_idx = binary_search(arr, n, target);

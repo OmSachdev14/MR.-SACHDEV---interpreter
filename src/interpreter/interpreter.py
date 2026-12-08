@@ -120,14 +120,17 @@ class Interpreter:
     # Entry point and resolver integration
     # =========================================================================
 
-    def interpret(self, statements: list[Stmt]) -> None:
+    def interpret(self, statements: list[Stmt]) -> t.Any:
         """Execute a sequence of statements."""
         try:
             for statement in statements:
                 self.execute(statement)
+        except ReturnException as ret:
+            return ret.value
         except PySachdevRuntimeError as error:
             print(f"[PySachdev Runtime Error]: {error}", file=sys.stderr)
-
+        return None
+    
     def resolve(self, expr: Expr, depth: int) -> None:
         """Save the lexical distance calculated by the Resolver."""
         self.locals[expr] = depth

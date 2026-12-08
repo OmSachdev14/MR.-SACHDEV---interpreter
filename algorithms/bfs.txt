@@ -1,0 +1,52 @@
+function bfs(adj, adj_len, start_node, order) {
+    local visited = {};
+    local queue = {};
+    local head = 1;
+    local tail = 1;
+    local order_idx = 1;
+
+    queue[tail] = start_node;
+    tail = tail + 1;
+    visited[start_node] = 1;
+
+    while (head < tail) {
+        local curr = queue[head];
+        head = head + 1;
+
+        order[order_idx] = curr;
+        order_idx = order_idx + 1;
+
+        local neighbors = adj[curr];
+        local count = adj_len[curr];
+        local i = 1;
+        while (i <= count) {
+            local next_node = neighbors[i];
+            if (visited[next_node] == nil) {
+                visited[next_node] = 1;
+                queue[tail] = next_node;
+                tail = tail + 1;
+            }
+            i = i + 1;
+        }
+    }
+
+    return order_idx - 1;
+}
+
+local adj = {
+    {2, 3},
+    {1, 4, 5},
+    {1, 6},
+    {2},
+    {2, 6},
+    {3, 5}
+};
+local adj_len = {2, 3, 2, 1, 2, 2};
+
+local order = {};
+local visited_count = bfs(adj, adj_len, 1, order);
+
+local k = 1;
+while (k <= visited_count) {
+    k = k + 1;
+}
